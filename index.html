@@ -3,95 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Developer Page</title>
+  <title>AppSnack — Bite-sized daily apps.</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
-      background-color: #fafafa;
-      color: #1f2937;
+      background-color: #FAF6F0;
+      color: #1A1A1A;
       line-height: 1.6;
-      padding: 64px 20px;
+      padding: 56px 20px 64px;
     }
     .container {
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
     }
     header {
       padding-bottom: 28px;
-      border-bottom: 1px dashed #d1d5db;
+      border-bottom: 1px solid #EAE2D6;
       margin-bottom: 32px;
     }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
     h1 {
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 28px;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      color: #1A1A1A;
+    }
+    .accent-bar {
+      width: 32px;
+      height: 3px;
+      background-color: #D93829;
+      border-radius: 2px;
+      margin: 12px 0 14px;
     }
     .subtitle {
       font-size: 15px;
-      color: #6b7280;
+      color: #555;
     }
     section {
       margin-bottom: 36px;
     }
     h2 {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #9ca3af;
-      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+      color: #8C8275;
+      margin-bottom: 14px;
     }
-    .app-item {
-      padding: 18px 0;
-      border-bottom: 1px dashed #e5e7eb;
+    .app-card {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE2D6;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
     }
     .app-title {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1A1A1A;
     }
     .app-desc {
       font-size: 14px;
-      color: #4b5563;
-      margin-bottom: 12px;
+      color: #555;
+      margin-bottom: 18px;
     }
-    .store-link {
+    .store-btn {
       display: inline-block;
+      background-color: #1A1A1A;
+      color: #FFFFFF;
       font-size: 14px;
       font-weight: 600;
-      color: #2563eb;
+      padding: 11px 18px;
+      border-radius: 10px;
       text-decoration: none;
+      transition: background-color 0.15s ease;
     }
-    .store-link:hover {
-      text-decoration: underline;
+    .store-btn:hover {
+      background-color: #D93829;
+    }
+    .contact p {
+      font-size: 14px;
+      color: #444;
     }
     .contact a {
-      color: #1f2937;
-      text-decoration: none;
+      color: #1A1A1A;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     footer {
       margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #EAE2D6;
       font-size: 12px;
-      color: #9ca3af;
+      color: #8C8275;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    footer a {
+      color: #8C8275;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Mobile Apps</h1>
-      <p class="subtitle">일상을 가볍고 편리하게 만드는 모바일 앱을 개발합니다.</p>
+      <div class="brand">
+        <h1>AppSnack</h1>
+      </div>
+      <div class="accent-bar"></div>
+      <p class="subtitle">일상을 가볍게 만드는 한입 크기 미니 앱. Bite-sized daily apps.</p>
     </header>
 
     <section>
       <h2>Apps</h2>
-      <div class="app-item">
-        <div class="app-title">살까 말까 판독기</div>
+      <div class="app-card">
+        <div class="app-title">Buy or Bye (살까 말까 판독기)</div>
         <p class="app-desc">충동구매를 줄이고 현명한 소비 결정을 돕는 스마트 판독 앱</p>
-        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.buyorbye.app" target="_blank" rel="noopener noreferrer">
-          Google Play에서 보기 →
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.buyorbye.app" target="_blank" rel="noopener noreferrer">
+          Google Play에서 다운로드 →
         </a>
       </div>
     </section>
@@ -102,7 +145,8 @@
     </section>
 
     <footer>
-      © 2026 crengineer86-dot. All rights reserved.
+      <span>© 2026 AppSnack. All rights reserved.</span>
+      <a href="https://crengineer86-dot.github.io/buy-or-bye-policy/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
     </footer>
   </div>
 </body>
