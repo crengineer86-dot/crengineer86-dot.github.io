@@ -100,6 +100,9 @@
       font-size: 14px;
       color: #555;
       margin-bottom: 18px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .store-btn {
       display: inline-block;
@@ -142,6 +145,13 @@
     }
     footer a:hover {
       text-decoration: underline;
+    }
+    @media (max-width: 480px) {
+      .app-desc {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
     }
   </style>
 </head>
@@ -199,7 +209,7 @@
         subtitle: "Bite-sized daily apps that make life a little lighter.\nFreshly popped mini utilities by AppSnack.",
         appsLabel: "Apps",
         appTitle: "Buy or Bye",
-        appDesc: "A quick decision helper to curb impulse buys and calculate real cost vs. work hours.",
+        appDesc: "Curb impulse buys and compare real cost vs. work hours.",
         storeBtn: "Get it on Google Play →",
         contactLabel: "Contact",
         contactPrefix: "Support & inquiries:",
@@ -211,7 +221,7 @@
         subtitle: "일상을 가볍게 만드는 한입 크기 미니 앱.\n갓 튀겨낸 유용한 유틸리티, AppSnack입니다.",
         appsLabel: "Apps",
         appTitle: "Buy or Bye (살까 말까 판독기)",
-        appDesc: "충동구매를 줄이고 시급·노동시간 기준 실사용 비용을 빠르게 계산하는 소비 판독 앱",
+        appDesc: "충동구매를 줄이고 시급·노동시간 기준 실사용 비용을 계산",
         storeBtn: "Google Play에서 다운로드 →",
         contactLabel: "Contact",
         contactPrefix: "문의 및 지원:",
@@ -223,7 +233,7 @@
         subtitle: "日常をちょっと軽くする、ひとくちサイズのミニアプリ。\nできたての便利なユーティリティ、AppSnackです。",
         appsLabel: "Apps",
         appTitle: "Buy or Bye（買うかやめるか判定）",
-        appDesc: "衝動買いを抑え、労働時間や実質コストから買い物を判断するミニアプリ",
+        appDesc: "衝動買いを抑え、労働時間と実質コストを比較するアプリ",
         storeBtn: "Google Playで見る →",
         contactLabel: "Contact",
         contactPrefix: "お問い合わせ：",
@@ -235,7 +245,7 @@
         subtitle: "讓日常更輕鬆的一口大小迷你 App。\nAppSnack 為你端上新鮮出爐的實用小工具。",
         appsLabel: "Apps",
         appTitle: "Buy or Bye（買還是不買判定）",
-        appDesc: "減少衝動購物，依工時與實際成本快速評估消費決策的實用工具",
+        appDesc: "減少衝動購物，快速比較工時與實際成本",
         storeBtn: "前往 Google Play 下載 →",
         contactLabel: "Contact",
         contactPrefix: "聯絡與支援：",
