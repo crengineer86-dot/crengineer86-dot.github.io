@@ -1,35 +1,61 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AppSnack — Bite-sized daily apps.</title>
+  <meta name="description" content="Bite-sized daily apps by AppSnack. Buy or Bye (살까 말까 판독기) on Google Play." />
+  <meta property="og:title" content="AppSnack — Bite-sized daily apps." />
+  <meta property="og:description" content="Bite-sized daily apps that make life a little lighter." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://crengineer86-dot.github.io/" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Hiragino Sans", "Noto Sans TC", "Malgun Gothic", sans-serif;
       background-color: #FAF6F0;
       color: #1A1A1A;
       line-height: 1.6;
-      padding: 56px 20px 64px;
+      padding: 44px 20px 64px;
     }
     .container {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid #DDD3C5;
+      background-color: #FFFFFF;
+      color: #555;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: #1A1A1A;
+      color: #1A1A1A;
+    }
+    .lang-btn[aria-selected="true"] {
+      background-color: #1A1A1A;
+      border-color: #1A1A1A;
+      color: #FFFFFF;
     }
     header {
       padding-bottom: 28px;
       border-bottom: 1px solid #EAE2D6;
       margin-bottom: 32px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
     h1 {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #1A1A1A;
@@ -44,9 +70,10 @@
     .subtitle {
       font-size: 15px;
       color: #555;
+      white-space: pre-line;
     }
     section {
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
     h2 {
       font-size: 12px;
@@ -120,34 +147,145 @@
 </head>
 <body>
   <div class="container">
+    <nav class="lang-bar" role="tablist" aria-label="Language selector">
+      <button class="lang-btn" role="tab" data-lang="en" aria-selected="true">EN</button>
+      <button class="lang-btn" role="tab" data-lang="ko" aria-selected="false">한국어</button>
+      <button class="lang-btn" role="tab" data-lang="ja" aria-selected="false">日本語</button>
+      <button class="lang-btn" role="tab" data-lang="zh-TW" aria-selected="false">繁體中文</button>
+    </nav>
+
     <header>
-      <div class="brand">
-        <h1>AppSnack</h1>
-      </div>
+      <h1>AppSnack</h1>
       <div class="accent-bar"></div>
-      <p class="subtitle">일상을 가볍게 만드는 한입 크기 미니 앱. Bite-sized daily apps.</p>
+      <p id="subtitle" class="subtitle"></p>
     </header>
 
     <section>
-      <h2>Apps</h2>
+      <h2 id="apps-label"></h2>
       <div class="app-card">
-        <div class="app-title">Buy or Bye (살까 말까 판독기)</div>
-        <p class="app-desc">충동구매를 줄이고 현명한 소비 결정을 돕는 스마트 판독 앱</p>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.buyorbye.app" target="_blank" rel="noopener noreferrer">
-          Google Play에서 다운로드 →
-        </a>
+        <div id="app-title" class="app-title"></div>
+        <p id="app-desc" class="app-desc"></p>
+        <a
+          id="store-btn"
+          class="store-btn"
+          href="https://play.google.com/store/apps/details?id=com.buyorbye.app"
+          target="_blank"
+          rel="noopener noreferrer"
+        ></a>
       </div>
     </section>
 
     <section class="contact">
-      <h2>Contact</h2>
-      <p>문의 및 지원: <a href="mailto:cr_engineer@naver.com">cr_engineer@naver.com</a></p>
+      <h2 id="contact-label"></h2>
+      <p><span id="contact-prefix"></span> <a href="mailto:cr_engineer@naver.com">cr_engineer@naver.com</a></p>
     </section>
 
     <footer>
       <span>© 2026 AppSnack. All rights reserved.</span>
-      <a href="https://crengineer86-dot.github.io/buy-or-bye-policy/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
+      <a
+        id="privacy-link"
+        href="https://crengineer86-dot.github.io/buy-or-bye-policy/privacy.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      ></a>
     </footer>
   </div>
+
+  <script>
+    const I18N = {
+      en: {
+        htmlLang: "en",
+        title: "AppSnack — Bite-sized daily apps.",
+        subtitle: "Bite-sized daily apps that make life a little lighter.\nFreshly popped mini utilities by AppSnack.",
+        appsLabel: "Apps",
+        appTitle: "Buy or Bye",
+        appDesc: "A quick decision helper to curb impulse buys and calculate real cost vs. work hours.",
+        storeBtn: "Get it on Google Play →",
+        contactLabel: "Contact",
+        contactPrefix: "Support & inquiries:",
+        privacyLink: "Privacy Policy"
+      },
+      ko: {
+        htmlLang: "ko",
+        title: "AppSnack — 한입 크기 미니 앱.",
+        subtitle: "일상을 가볍게 만드는 한입 크기 미니 앱.\n갓 튀겨낸 유용한 유틸리티, AppSnack입니다.",
+        appsLabel: "Apps",
+        appTitle: "Buy or Bye (살까 말까 판독기)",
+        appDesc: "충동구매를 줄이고 시급·노동시간 기준 실사용 비용을 빠르게 계산하는 소비 판독 앱",
+        storeBtn: "Google Play에서 다운로드 →",
+        contactLabel: "Contact",
+        contactPrefix: "문의 및 지원:",
+        privacyLink: "개인정보처리방침"
+      },
+      ja: {
+        htmlLang: "ja",
+        title: "AppSnack — ひとくちサイズのミニアプリ。",
+        subtitle: "日常をちょっと軽くする、ひとくちサイズのミニアプリ。\nできたての便利なユーティリティ、AppSnackです。",
+        appsLabel: "Apps",
+        appTitle: "Buy or Bye（買うかやめるか判定）",
+        appDesc: "衝動買いを抑え、労働時間や実質コストから買い物を判断するミニアプリ",
+        storeBtn: "Google Playで見る →",
+        contactLabel: "Contact",
+        contactPrefix: "お問い合わせ：",
+        privacyLink: "プライバシーポリシー"
+      },
+      "zh-TW": {
+        htmlLang: "zh-Hant",
+        title: "AppSnack — 一口大小迷你 App。",
+        subtitle: "讓日常更輕鬆的一口大小迷你 App。\nAppSnack 為你端上新鮮出爐的實用小工具。",
+        appsLabel: "Apps",
+        appTitle: "Buy or Bye（買還是不買判定）",
+        appDesc: "減少衝動購物，依工時與實際成本快速評估消費決策的實用工具",
+        storeBtn: "前往 Google Play 下載 →",
+        contactLabel: "Contact",
+        contactPrefix: "聯絡與支援：",
+        privacyLink: "隱私權政策"
+      }
+    };
+
+    function detectInitialLang() {
+      const saved = new URLSearchParams(window.location.search).get("lang");
+      if (saved && I18N[saved]) return saved;
+
+      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+
+      for (const raw of candidates) {
+        const tag = String(raw).toLowerCase();
+        if (tag.startsWith("ko")) return "ko";
+        if (tag.startsWith("ja")) return "ja";
+        if (tag.startsWith("zh-tw") || tag.startsWith("zh-hk") || tag.startsWith("zh-mo") || tag.includes("hant")) {
+          return "zh-TW";
+        }
+        if (tag.startsWith("en")) return "en";
+      }
+      return "en";
+    }
+
+    function applyLang(lang) {
+      const data = I18N[lang] || I18N.en;
+      document.documentElement.lang = data.htmlLang;
+      document.title = data.title;
+      document.getElementById("subtitle").textContent = data.subtitle;
+      document.getElementById("apps-label").textContent = data.appsLabel;
+      document.getElementById("app-title").textContent = data.appTitle;
+      document.getElementById("app-desc").textContent = data.appDesc;
+      document.getElementById("store-btn").textContent = data.storeBtn;
+      document.getElementById("contact-label").textContent = data.contactLabel;
+      document.getElementById("contact-prefix").textContent = data.contactPrefix;
+      document.getElementById("privacy-link").textContent = data.privacyLink;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.dataset.lang === lang));
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    applyLang(detectInitialLang());
+  </script>
 </body>
 </html>
